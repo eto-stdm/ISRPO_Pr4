@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.37827.9 d17.14
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12503.80 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ISRPO_Pr4", "ISRPO_Pr4\ISRPO_Pr4.csproj", "{C48F5888-1D60-4D5E-833A-281086DC1ED0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPF_Application", "WPF_Application\WPF_Application.csproj", "{CE00BC62-2BC5-45EC-AFE5-6301495E3F14}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{C48F5888-1D60-4D5E-833A-281086DC1ED0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C48F5888-1D60-4D5E-833A-281086DC1ED0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C48F5888-1D60-4D5E-833A-281086DC1ED0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE00BC62-2BC5-45EC-AFE5-6301495E3F14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE00BC62-2BC5-45EC-AFE5-6301495E3F14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE00BC62-2BC5-45EC-AFE5-6301495E3F14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE00BC62-2BC5-45EC-AFE5-6301495E3F14}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
