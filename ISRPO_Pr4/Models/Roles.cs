@@ -5,13 +5,11 @@ using System.Collections.Generic;
 
 namespace ISRPO_Pr4.Models;
 
-public partial class PickupPoint
+public partial class Roles
 {
-    public int Id { get; set; }
-
-    public string Address { get; set; }
+    public int ID { get; set; }
 
     public string Name { get; set; }
 
-    public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
+    public virtual ICollection<Users> Users { get; set; } = new List<Users>();
 }

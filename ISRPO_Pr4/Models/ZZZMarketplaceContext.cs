@@ -8,159 +8,162 @@ namespace ISRPO_Pr4.Models;
 
 public partial class ZZZMarketplaceContext : DbContext
 {
+    public ZZZMarketplaceContext()
+    {
+    }
+
     public ZZZMarketplaceContext(DbContextOptions<ZZZMarketplaceContext> options)
         : base(options)
     {
     }
 
-    public virtual DbSet<Cart> Carts { get; set; }
+    public virtual DbSet<Cart> Cart { get; set; }
 
-    public virtual DbSet<Category> Categories { get; set; }
+    public virtual DbSet<Categories> Categories { get; set; }
 
-    public virtual DbSet<DeliveryType> DeliveryTypes { get; set; }
+    public virtual DbSet<DeliveryTypes> DeliveryTypes { get; set; }
 
-    public virtual DbSet<Order> Orders { get; set; }
+    public virtual DbSet<Favorites> Favorites { get; set; }
 
-    public virtual DbSet<OrderDetail> OrderDetails { get; set; }
+    public virtual DbSet<OrderDetails> OrderDetails { get; set; }
 
-    public virtual DbSet<OrderStatus> OrderStatuses { get; set; }
+    public virtual DbSet<OrderStatuses> OrderStatuses { get; set; }
 
-    public virtual DbSet<PickupPoint> PickupPoints { get; set; }
+    public virtual DbSet<Orders> Orders { get; set; }
 
-    public virtual DbSet<Product> Products { get; set; }
+    public virtual DbSet<PickupPoints> PickupPoints { get; set; }
 
-    public virtual DbSet<Review> Reviews { get; set; }
+    public virtual DbSet<Products> Products { get; set; }
 
-    public virtual DbSet<Role> Roles { get; set; }
+    public virtual DbSet<Reviews> Reviews { get; set; }
 
-    public virtual DbSet<User> Users { get; set; }
+    public virtual DbSet<Roles> Roles { get; set; }
+
+    public virtual DbSet<Users> Users { get; set; }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-L70TLHN\\SQLEXPRESS;Initial Catalog=ZZZMarketplace;Integrated Security=True;Trust Server Certificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Cart>(entity =>
         {
-            entity.HasKey(e => new { e.UserId, e.ProductId });
+            entity.HasKey(e => new { e.UserID, e.ProductID });
 
-            entity.ToTable("Cart");
-
-            entity.Property(e => e.UserId).HasColumnName("UserID");
-            entity.Property(e => e.ProductId).HasColumnName("ProductID");
             entity.Property(e => e.Quantity).HasDefaultValue(1);
 
-            entity.HasOne(d => d.Product).WithMany(p => p.Carts)
-                .HasForeignKey(d => d.ProductId)
+            entity.HasOne(d => d.Product).WithMany(p => p.Cart)
+                .HasForeignKey(d => d.ProductID)
                 .HasConstraintName("FK_Cart_Products");
 
-            entity.HasOne(d => d.User).WithMany(p => p.Carts)
-                .HasForeignKey(d => d.UserId)
+            entity.HasOne(d => d.User).WithMany(p => p.Cart)
+                .HasForeignKey(d => d.UserID)
                 .HasConstraintName("FK_Cart_Users");
         });
 
-        modelBuilder.Entity<Category>(entity =>
+        modelBuilder.Entity<Categories>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Categori__3214EC27623846A7");
+            entity.HasKey(e => e.ID).HasName("PK__Categori__3214EC27058B71A1");
 
-            entity.HasIndex(e => e.Name, "UQ__Categori__737584F6FCFDEA49").IsUnique();
+            entity.HasIndex(e => e.Name, "UQ__Categori__737584F6973C4942").IsUnique();
 
-            entity.Property(e => e.Id).HasColumnName("ID");
             entity.Property(e => e.Name)
                 .IsRequired()
                 .HasMaxLength(100);
         });
 
-        modelBuilder.Entity<DeliveryType>(entity =>
+        modelBuilder.Entity<DeliveryTypes>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Delivery__3214EC27DC853D1D");
+            entity.HasKey(e => e.ID).HasName("PK__Delivery__3214EC2752B08AE2");
 
-            entity.HasIndex(e => e.Name, "UQ__Delivery__737584F6979B4D7C").IsUnique();
+            entity.HasIndex(e => e.Name, "UQ__Delivery__737584F6EA0FE1B4").IsUnique();
 
-            entity.Property(e => e.Id).HasColumnName("ID");
             entity.Property(e => e.Name)
                 .IsRequired()
                 .HasMaxLength(50);
         });
 
-        modelBuilder.Entity<Order>(entity =>
+        modelBuilder.Entity<Favorites>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Orders__3214EC27569126A9");
+            entity.HasOne(d => d.Product).WithMany(p => p.Favorites)
+                .HasForeignKey(d => d.ProductID)
+                .HasConstraintName("FK_Favorites_Products");
 
-            entity.Property(e => e.Id).HasColumnName("ID");
-            entity.Property(e => e.DeliveryTypeId).HasColumnName("DeliveryTypeID");
-            entity.Property(e => e.OrderDate)
-                .HasDefaultValueSql("(getdate())")
-                .HasColumnType("datetime");
-            entity.Property(e => e.PickupPointId).HasColumnName("PickupPointID");
-            entity.Property(e => e.StatusId).HasColumnName("StatusID");
-            entity.Property(e => e.TotalSum).HasColumnType("decimal(18, 2)");
-            entity.Property(e => e.UserId).HasColumnName("UserID");
-
-            entity.HasOne(d => d.DeliveryType).WithMany(p => p.Orders)
-                .HasForeignKey(d => d.DeliveryTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Orders_DeliveryTypes");
-
-            entity.HasOne(d => d.PickupPoint).WithMany(p => p.Orders)
-                .HasForeignKey(d => d.PickupPointId)
-                .HasConstraintName("FK_Orders_PickupPoints");
-
-            entity.HasOne(d => d.Status).WithMany(p => p.Orders)
-                .HasForeignKey(d => d.StatusId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Orders_Statuses");
-
-            entity.HasOne(d => d.User).WithMany(p => p.Orders)
-                .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Orders_Users");
+            entity.HasOne(d => d.User).WithMany(p => p.Favorites)
+                .HasForeignKey(d => d.UserID)
+                .HasConstraintName("FK_Favorites_Users");
         });
 
-        modelBuilder.Entity<OrderDetail>(entity =>
+        modelBuilder.Entity<OrderDetails>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__OrderDet__3214EC276BB26264");
+            entity.HasKey(e => e.ID).HasName("PK__OrderDet__3214EC277AE88486");
 
-            entity.Property(e => e.Id).HasColumnName("ID");
-            entity.Property(e => e.OrderId).HasColumnName("OrderID");
             entity.Property(e => e.PriceAtPurchase).HasColumnType("decimal(18, 2)");
-            entity.Property(e => e.ProductId).HasColumnName("ProductID");
             entity.Property(e => e.Quantity).HasDefaultValue(1);
 
             entity.HasOne(d => d.Order).WithMany(p => p.OrderDetails)
-                .HasForeignKey(d => d.OrderId)
+                .HasForeignKey(d => d.OrderID)
                 .HasConstraintName("FK_OrderDetails_Orders");
 
             entity.HasOne(d => d.Product).WithMany(p => p.OrderDetails)
-                .HasForeignKey(d => d.ProductId)
+                .HasForeignKey(d => d.ProductID)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_OrderDetails_Products");
         });
 
-        modelBuilder.Entity<OrderStatus>(entity =>
+        modelBuilder.Entity<OrderStatuses>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__OrderSta__3214EC27A5D9D3DA");
+            entity.HasKey(e => e.ID).HasName("PK__OrderSta__3214EC27D205462A");
 
-            entity.HasIndex(e => e.Name, "UQ__OrderSta__737584F63E321E4B").IsUnique();
+            entity.HasIndex(e => e.Name, "UQ__OrderSta__737584F6467F723B").IsUnique();
 
-            entity.Property(e => e.Id).HasColumnName("ID");
             entity.Property(e => e.Name)
                 .IsRequired()
                 .HasMaxLength(50);
         });
 
-        modelBuilder.Entity<PickupPoint>(entity =>
+        modelBuilder.Entity<Orders>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__PickupPo__3214EC2710E90C25");
+            entity.HasKey(e => e.ID).HasName("PK__Orders__3214EC2745350517");
 
-            entity.Property(e => e.Id).HasColumnName("ID");
+            entity.Property(e => e.OrderDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.TotalSum).HasColumnType("decimal(18, 2)");
+
+            entity.HasOne(d => d.DeliveryType).WithMany(p => p.Orders)
+                .HasForeignKey(d => d.DeliveryTypeID)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Orders_DeliveryTypes");
+
+            entity.HasOne(d => d.PickupPoint).WithMany(p => p.Orders)
+                .HasForeignKey(d => d.PickupPointID)
+                .HasConstraintName("FK_Orders_PickupPoints");
+
+            entity.HasOne(d => d.Status).WithMany(p => p.Orders)
+                .HasForeignKey(d => d.StatusID)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Orders_Statuses");
+
+            entity.HasOne(d => d.User).WithMany(p => p.Orders)
+                .HasForeignKey(d => d.UserID)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Orders_Users");
+        });
+
+        modelBuilder.Entity<PickupPoints>(entity =>
+        {
+            entity.HasKey(e => e.ID).HasName("PK__PickupPo__3214EC27D19621B6");
+
             entity.Property(e => e.Address).IsRequired();
             entity.Property(e => e.Name).HasMaxLength(150);
         });
 
-        modelBuilder.Entity<Product>(entity =>
+        modelBuilder.Entity<Products>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Products__3214EC2790324C6C");
+            entity.HasKey(e => e.ID).HasName("PK__Products__3214EC273DC453B0");
 
-            entity.Property(e => e.Id).HasColumnName("ID");
-            entity.Property(e => e.CategoryId).HasColumnName("CategoryID");
             entity.Property(e => e.Description).IsRequired();
             entity.Property(e => e.ImagePath)
                 .IsRequired()
@@ -172,79 +175,56 @@ public partial class ZZZMarketplaceContext : DbContext
             entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");
 
             entity.HasOne(d => d.Category).WithMany(p => p.Products)
-                .HasForeignKey(d => d.CategoryId)
+                .HasForeignKey(d => d.CategoryID)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Products_Categories");
         });
 
-        modelBuilder.Entity<Review>(entity =>
+        modelBuilder.Entity<Reviews>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Reviews__3214EC271C22D855");
+            entity.HasKey(e => e.ID).HasName("PK__Reviews__3214EC271DE77049");
 
-            entity.Property(e => e.Id).HasColumnName("ID");
             entity.Property(e => e.Comment).IsRequired();
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");
-            entity.Property(e => e.ProductId).HasColumnName("ProductID");
-            entity.Property(e => e.UserId).HasColumnName("UserID");
 
             entity.HasOne(d => d.Product).WithMany(p => p.Reviews)
-                .HasForeignKey(d => d.ProductId)
+                .HasForeignKey(d => d.ProductID)
                 .HasConstraintName("FK_Reviews_Products");
 
             entity.HasOne(d => d.User).WithMany(p => p.Reviews)
-                .HasForeignKey(d => d.UserId)
+                .HasForeignKey(d => d.UserID)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Reviews_Users");
         });
 
-        modelBuilder.Entity<Role>(entity =>
+        modelBuilder.Entity<Roles>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Roles__3214EC273CD49845");
+            entity.HasKey(e => e.ID).HasName("PK__Roles__3214EC273B9B1826");
 
-            entity.HasIndex(e => e.Name, "UQ__Roles__737584F62887E0F0").IsUnique();
+            entity.HasIndex(e => e.Name, "UQ__Roles__737584F658A5E6A9").IsUnique();
 
-            entity.Property(e => e.Id).HasColumnName("ID");
             entity.Property(e => e.Name)
                 .IsRequired()
                 .HasMaxLength(50);
         });
 
-        modelBuilder.Entity<User>(entity =>
+        modelBuilder.Entity<Users>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Users__3214EC275D67E669");
+            entity.HasKey(e => e.ID).HasName("PK__Users__3214EC27E06AAA7C");
 
-            entity.HasIndex(e => e.Login, "UQ__Users__5E55825BDF69A8E1").IsUnique();
+            entity.HasIndex(e => e.Login, "UQ__Users__5E55825BA8398FC9").IsUnique();
 
-            entity.Property(e => e.Id).HasColumnName("ID");
             entity.Property(e => e.Login)
                 .IsRequired()
                 .HasMaxLength(100);
             entity.Property(e => e.PasswordHash).IsRequired();
-            entity.Property(e => e.RoleId).HasColumnName("RoleID");
 
             entity.HasOne(d => d.Role).WithMany(p => p.Users)
-                .HasForeignKey(d => d.RoleId)
+                .HasForeignKey(d => d.RoleID)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Users_Roles");
-
-            entity.HasMany(d => d.Products).WithMany(p => p.Users)
-                .UsingEntity<Dictionary<string, object>>(
-                    "Favorite",
-                    r => r.HasOne<Product>().WithMany()
-                        .HasForeignKey("ProductId")
-                        .HasConstraintName("FK_Favorites_Products"),
-                    l => l.HasOne<User>().WithMany()
-                        .HasForeignKey("UserId")
-                        .HasConstraintName("FK_Favorites_Users"),
-                    j =>
-                    {
-                        j.HasKey("UserId", "ProductId");
-                        j.ToTable("Favorites");
-                        j.IndexerProperty<int>("UserId").HasColumnName("UserID");
-                        j.IndexerProperty<int>("ProductId").HasColumnName("ProductID");
-                    });
         });
 
         OnModelCreatingPartial(modelBuilder);

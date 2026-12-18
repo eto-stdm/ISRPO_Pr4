@@ -5,11 +5,11 @@ using System.Collections.Generic;
 
 namespace ISRPO_Pr4.Models;
 
-public partial class Category
+public partial class Categories
 {
-    public int Id { get; set; }
+    public int ID { get; set; }
 
     public string Name { get; set; }
 
-    public virtual ICollection<Product> Products { get; set; } = new List<Product>();
+    public virtual ICollection<Products> Products { get; set; } = new List<Products>();
 }

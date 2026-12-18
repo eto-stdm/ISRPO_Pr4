@@ -7,13 +7,13 @@ namespace ISRPO_Pr4.Models;
 
 public partial class Cart
 {
-    public int UserId { get; set; }
+    public int UserID { get; set; }
 
-    public int ProductId { get; set; }
+    public int ProductID { get; set; }
 
     public int Quantity { get; set; }
 
-    public virtual Product Product { get; set; }
+    public virtual Products Product { get; set; }
 
-    public virtual User User { get; set; }
+    public virtual Users User { get; set; }
 }
