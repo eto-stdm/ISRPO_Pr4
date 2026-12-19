@@ -10,7 +10,7 @@ namespace WPF_Application
 {
     public static class Core
     {
-        public const string BaseUrl = "http://localhost:5123/";
+        public const string BaseUrl = "http://localhost:5124/";
 
         public static HttpClient http = new HttpClient
         {

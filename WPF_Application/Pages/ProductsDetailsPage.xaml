@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:WPF_Application.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="ProductsDetailsPage">
+      Title="ProductsDetailsPage" Loaded="Page_Loaded">
 
     <Grid Margin="15">
         <Grid.RowDefinitions>

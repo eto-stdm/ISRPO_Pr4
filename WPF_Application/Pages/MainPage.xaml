@@ -24,7 +24,7 @@
                 <Button x:Name="CartBtn" Content="Корзина" Padding="10,4" Margin="0,0,10,0" Visibility="Collapsed" Click="CartBtn_Click"/>
                 <Button x:Name="OrdersBtn" Content="Мои заказы" Padding="10,4" Margin="0,0,10,0" Visibility="Collapsed" Click="OrdersBtn_Click"/>
                 <Button x:Name="AdminBtn" Content="Админ-панель" Padding="10,4" Margin="0,0,10,0" Visibility="Collapsed" Background="#FFE082" Click="AdminBtn_Click"/>
-                <Button x:Name="AuthActionBtn" Content="Войти" Padding="10,4" Click="AuthActionBtn_Click"/>
+                <Button x:Name="AuthActionBtn" Content="Выйти" Padding="10,4" Click="AuthActionBtn_Click"/>
             </StackPanel>
         </DockPanel>
 
@@ -84,7 +84,7 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
-                        <Image Grid.Row="0" Grid.Column="0" Grid.RowSpan="9" Source="{Binding ImageFullPath}" Width="110" Height="110" Stretch="UniformToFill" VerticalAlignment="Top" Margin="0,0,10,0"/>
+                        <Image Grid.Row="0" Grid.Column="0" Grid.RowSpan="9" Source="{Binding ImagePath}" Width="110" Height="110" Stretch="UniformToFill" VerticalAlignment="Top" Margin="0,0,10,0"/>
 
                         <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Name}" FontWeight="Bold" FontSize="15" TextWrapping="Wrap"/>
                         <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding CategoryName, StringFormat='Категория: {0}'}" Foreground="Gray"/>

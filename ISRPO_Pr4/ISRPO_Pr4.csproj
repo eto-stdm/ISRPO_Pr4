@@ -23,4 +23,16 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <Resource Include="images\products\book_clean_code.jpg" />
+    <Resource Include="images\products\dumbbells.jpg" />
+    <Resource Include="images\products\headphones_sb.jpg" />
+    <Resource Include="images\products\kettle_smart.jpg" />
+    <Resource Include="images\products\knives_set.jpg" />
+    <Resource Include="images\products\shoes_runfast.jpg" />
+    <Resource Include="images\products\tshirt_white.jpg" />
+    <Resource Include="images\products\yoga_mat.jpg" />
+    <Resource Include="images\products\zphone_x.jpg" />
+  </ItemGroup>
+
 </Project>

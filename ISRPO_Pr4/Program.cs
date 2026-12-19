@@ -311,7 +311,7 @@ app.MapGet("/api/pickup-points", async (ZZZMarketplaceContext context) =>
         .Select(p => new { p.ID, p.Name, p.Address })
         .ToListAsync();
     return Results.Ok(points);
-}).RequireAuthorization("AdminOnly");
+}).RequireAuthorization();
 
 app.MapPost("/api/pickup-points", async (ZZZMarketplaceContext context, PickupPointRequest req) =>
 {
@@ -825,6 +825,12 @@ app.MapGet("/api/admin/orders", async (ZZZMarketplaceContext context) =>
 app.MapGet("/api/order-statuses", async (ZZZMarketplaceContext context) =>
 {
     return Results.Ok(await context.OrderStatuses.Select(s => new { s.ID, s.Name }).ToListAsync());
+}).AllowAnonymous();
+
+// Справочник статусов заказов
+app.MapGet("/api/delivery-types", async (ZZZMarketplaceContext context) =>
+{
+    return Results.Ok(await context.DeliveryTypes.Select(s => new { s.ID, s.Name }).ToListAsync());
 }).AllowAnonymous();
 
 // Изменить статус заказа (Админ)

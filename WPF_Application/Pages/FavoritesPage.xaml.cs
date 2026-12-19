@@ -25,9 +25,15 @@ namespace WPF_Application.Pages
             public decimal Price { get; set; }
         }
 
-        public FavoritesPage() => InitializeComponent();
+        public FavoritesPage()
+        {
+            InitializeComponent();
+        }
 
-        private async void Page_Loaded(object sender, RoutedEventArgs e) => await LoadAsync();
+        private async void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            await LoadAsync();
+        }
 
         private async System.Threading.Tasks.Task LoadAsync()
         {
