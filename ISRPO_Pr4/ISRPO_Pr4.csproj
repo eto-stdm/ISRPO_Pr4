@@ -25,7 +25,7 @@
 
   <ItemGroup>
     <Resource Include="images\products\book_clean_code.jpg" />
-    <Resource Include="images\products\dumbbells.jpg" />
+    <Resource Include="images\products\dumbbells_10.jpg" />
     <Resource Include="images\products\headphones_sb.jpg" />
     <Resource Include="images\products\kettle_smart.jpg" />
     <Resource Include="images\products\knives_set.jpg" />

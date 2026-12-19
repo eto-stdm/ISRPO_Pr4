@@ -8,6 +8,8 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 
+using Microsoft.Extensions.FileProviders;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ZZZMarketplaceContext>();
@@ -46,6 +48,14 @@ builder.Services.AddAuthorization(options =>
 
 var app = builder.Build();
 
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(
+        Path.Combine(builder.Environment.ContentRootPath, "images")),
+    RequestPath = "/images"
+});
+
+//app.MapControllers();
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -850,5 +860,7 @@ app.MapPut("/api/admin/orders/{id}/status", async (
     await context.SaveChangesAsync();
     return Results.Ok(new { message = "Статус заказа обновлён" });
 }).RequireAuthorization("AdminOnly");
+
+
 
 app.Run();
