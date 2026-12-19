@@ -1,0 +1,98 @@
+﻿<Page x:Class="WPF_Application.Pages.AdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WPF_Application.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AdminPage">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Content="← Назад" Width="90" HorizontalAlignment="Left" Click="Back_Click"/>
+
+        <TabControl Grid.Row="1" Margin="0,10">
+            <!-- ТОВАРЫ -->
+            <TabItem Header="Товары">
+                <Grid Margin="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <ListBox x:Name="AdminProductsList" DisplayMemberPath="Name" SelectionChanged="Product_Selected"/>
+                    <StackPanel Grid.Column="1" Margin="10,0">
+                        <TextBlock Text="Название"/>
+                        <TextBox x:Name="PNameTBox"/>
+                        <TextBlock Text="Цена"/>
+                        <TextBox x:Name="PPriceTBox"/>
+                        <TextBlock Text="Описание"/>
+                        <TextBox x:Name="PDescTBox"/>
+                        <TextBlock Text="Категория"/>
+                        <ComboBox x:Name="PCategoryCBox" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                        <TextBlock Text="Путь к картинке (ImagePath)"/>
+                        <TextBox x:Name="PImageTBox"/>
+                        <TextBlock Text="На складе"/>
+                        <TextBox x:Name="PStockTBox"/>
+                        <TextBlock Text="В упаковке (пусто = поштучно)"/>
+                        <TextBox x:Name="PPackageTBox"/>
+                        <CheckBox x:Name="PAvailableCBox" Content="Доступен" IsChecked="True" Margin="0,5"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,10">
+                            <Button Content="Добавить новый" Click="AddProduct_Click" Margin="0,0,10,0"/>
+                            <Button Content="Сохранить выбранный" Click="UpdateProduct_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- КАТЕГОРИИ -->
+            <TabItem Header="Категории">
+                <StackPanel Margin="5">
+                    <ListBox x:Name="AdminCategoriesList" DisplayMemberPath="Name" Height="200" SelectionChanged="Category_Selected"/>
+                    <TextBlock Text="Название категории" Margin="0,10,0,0"/>
+                    <TextBox x:Name="CatNameTBox" Width="250" HorizontalAlignment="Left"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10">
+                        <Button Content="Добавить" Click="AddCategory_Click" Margin="0,0,10,0"/>
+                        <Button Content="Переименовать выбранную" Click="UpdateCategory_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+
+            <!-- ПВЗ -->
+            <TabItem Header="ПВЗ">
+                <StackPanel Margin="5">
+                    <ListBox x:Name="AdminPointsList" DisplayMemberPath="Display" Height="200" SelectionChanged="Point_Selected"/>
+                    <TextBlock Text="Название ПВЗ" Margin="0,10,0,0"/>
+                    <TextBox x:Name="PointNameTBox" Width="250" HorizontalAlignment="Left"/>
+                    <TextBlock Text="Адрес"/>
+                    <TextBox x:Name="PointAddressTBox" Width="400" HorizontalAlignment="Left"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10">
+                        <Button Content="Добавить" Click="AddPoint_Click" Margin="0,0,10,0"/>
+                        <Button Content="Сохранить выбранный" Click="UpdatePoint_Click" Margin="0,0,10,0"/>
+                        <Button Content="Удалить выбранный" Click="DeletePoint_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+
+            <!-- ЗАКАЗЫ -->
+            <TabItem Header="Заказы">
+                <Grid Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <ListBox x:Name="AdminOrdersList" DisplayMemberPath="Status"/>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10">
+                        <TextBlock Text="Новый статус:" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="StatusCBox" Width="180" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="5,0,10,0"/>
+                        <Button Content="Изменить статус выбранного заказа" Click="UpdateOrderStatus_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Page>

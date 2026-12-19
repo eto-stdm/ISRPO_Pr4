@@ -9,13 +9,8 @@ namespace WPF_Application.DTOs.Auth
 {
     public class UserProfileResponse
     {
-        [JsonPropertyName("id")]
-        public string Id { get; set; }
-
-        [JsonPropertyName("login")]
-        public string Login { get; set; }
-
-        [JsonPropertyName("role")]
-        public string Role { get; set; }
+        public string Id { get; set; } = "";
+        public string Login { get; set; } = "";
+        public string Role { get; set; } = "";
     }
 }

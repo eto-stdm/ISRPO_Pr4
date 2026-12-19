@@ -8,26 +8,32 @@ using System.Threading.Tasks;
 
 namespace WPF_Application
 {
-    internal class Core
+    public static class Core
     {
-        public static readonly HttpClient http = new HttpClient
+        public const string BaseUrl = "http://localhost:5123/";
+
+        public static HttpClient http = new HttpClient
         {
-            //BaseAddress = new Uri("http://localhost:порт/")
+            BaseAddress = new Uri(BaseUrl)
         };
 
         public static string Token { get; set; }
+        public static string Role { get; set; }
+        public static string Login { get; set; }
 
-        public static void SetToken(string token)
+        public static void SetAuth(string token)
         {
             Token = token;
-            if (!string.IsNullOrEmpty(token))
-            {
-                http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-            }
-            else
-            {
-                http.DefaultRequestHeaders.Authorization = null;
-            }
+            http.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+        }
+
+        public static void ClearAuth()
+        {
+            Token = null;
+            Role = null;
+            Login = null;
+            http.DefaultRequestHeaders.Authorization = null;
         }
     }
 }

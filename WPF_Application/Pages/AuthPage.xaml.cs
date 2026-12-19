@@ -31,20 +31,41 @@ namespace WPF_Application.Pages
 
         private async void EntryBtn_Click(object sender, RoutedEventArgs e)
         {
+            string login = LoginTBox.Text.Trim();
+            string password = PasswordTBox.Password.Trim();
+
+            if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Введите логин и пароль");
+                return;
+            }
+
             var requestData = new LoginRequest
             {
-                Login = LoginTBox.Text.Trim(),
-                Password = PasswordTBox.Password.Trim(),
+                Login = login,
+                Password = password
             };
 
-            try 
+            try
             {
                 var response = await Core.http.PostAsJsonAsync("api/auth/login", requestData);
-                if (response.IsSuccessStatusCode) 
+                if (response.IsSuccessStatusCode)
                 {
                     var result = await response.Content.ReadFromJsonAsync<AuthResponse>();
-                    MessageBox.Show("Успешный вход!");
-                    NavigationService.Navigate(new MainPage());
+                    if (result != null && !string.IsNullOrEmpty(result.AccessToken))
+                    {
+                        Core.SetAuth(result.AccessToken);
+
+                        var profile = await Core.http.GetFromJsonAsync<UserProfileResponse>("api/me");
+                        if (profile != null)
+                        {
+                            Core.Login = profile.Login;
+                            Core.Role = profile.Role;
+                        }
+
+                        MessageBox.Show("Успешный вход!");
+                        NavigationService.Navigate(new MainPage());
+                    }
                 }
                 else if (response.StatusCode == HttpStatusCode.Unauthorized)
                 {
@@ -53,7 +74,7 @@ namespace WPF_Application.Pages
                 else
                 {
                     var error = await response.Content.ReadFromJsonAsync<ErrorResponse>();
-                    MessageBox.Show(error.Message);
+                    MessageBox.Show(error != null ? error.Message : "Ошибка входа");
                 }
             }
             catch (Exception ex)
@@ -64,6 +85,7 @@ namespace WPF_Application.Pages
 
         private void EntryGuestBtn_Click(object sender, RoutedEventArgs e)
         {
+            Core.ClearAuth();
             NavigationService.Navigate(new MainPage());
         }
 

@@ -102,19 +102,51 @@
     <Compile Include="DTOs\Auth\LoginRequest.cs" />
     <Compile Include="DTOs\Auth\RegisterRequest.cs" />
     <Compile Include="DTOs\Auth\UserProfileResponse.cs" />
+    <Compile Include="DTOs\Cart\CartItemDto.cs" />
     <Compile Include="DTOs\Cart\CartItemRequest.cs" />
+    <Compile Include="DTOs\Cart\CartResponse.cs" />
     <Compile Include="DTOs\ErrorResponse.cs" />
+    <Compile Include="DTOs\Orders\OrderCheckoutRequest.cs" />
+    <Compile Include="DTOs\Orders\OrderDetailDto.cs" />
+    <Compile Include="DTOs\Orders\OrderItemDto.cs" />
+    <Compile Include="DTOs\Orders\OrderShortDto.cs" />
+    <Compile Include="DTOs\Orders\StatusDto.cs" />
+    <Compile Include="DTOs\PickupPoints\DeliveryTypeDto.cs" />
+    <Compile Include="DTOs\PickupPoints\PickupPointDto.cs" />
     <Compile Include="DTOs\Products\CategoryDto.cs" />
+    <Compile Include="DTOs\Products\CreateProductRequest.cs" />
     <Compile Include="DTOs\Products\ProductDto.cs" />
+    <Compile Include="DTOs\Reviews\CreateReviewRequest.cs" />
+    <Compile Include="DTOs\Reviews\ReviewDto.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Pages\AdminPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\AuthPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\CartPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\FavoritesPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\MainPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\OrdersPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ProductsDetailsPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -124,11 +156,26 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Pages\AdminPage.xaml.cs">
+      <DependentUpon>AdminPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\AuthPage.xaml.cs">
       <DependentUpon>AuthPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\CartPage.xaml.cs">
+      <DependentUpon>CartPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\FavoritesPage.xaml.cs">
+      <DependentUpon>FavoritesPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\MainPage.xaml.cs">
       <DependentUpon>MainPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\OrdersPage.xaml.cs">
+      <DependentUpon>OrdersPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ProductsDetailsPage.xaml.cs">
+      <DependentUpon>ProductsDetailsPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\RegistrationPage.xaml.cs">
       <DependentUpon>RegistrationPage.xaml</DependentUpon>

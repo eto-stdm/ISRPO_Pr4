@@ -20,8 +20,10 @@
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <TextBlock x:Name="UserStatusTBlock" Text="Гость" VerticalAlignment="Center" Margin="0,0,15,0" Foreground="Gray"/>
+                <Button x:Name="FavoritesBtn" Content="Избранное" Padding="10,4" Margin="0,0,10,0" Visibility="Collapsed" Click="FavoritesBtn_Click"/>
                 <Button x:Name="CartBtn" Content="Корзина" Padding="10,4" Margin="0,0,10,0" Visibility="Collapsed" Click="CartBtn_Click"/>
                 <Button x:Name="OrdersBtn" Content="Мои заказы" Padding="10,4" Margin="0,0,10,0" Visibility="Collapsed" Click="OrdersBtn_Click"/>
+                <Button x:Name="AdminBtn" Content="Админ-панель" Padding="10,4" Margin="0,0,10,0" Visibility="Collapsed" Background="#FFE082" Click="AdminBtn_Click"/>
                 <Button x:Name="AuthActionBtn" Content="Войти" Padding="10,4" Click="AuthActionBtn_Click"/>
             </StackPanel>
         </DockPanel>
@@ -100,7 +102,11 @@
                         <CheckBox Grid.Row="6" Grid.Column="1" Content="Доступен для покупки" IsChecked="{Binding IsAvailable}" IsEnabled="False"/>
                         <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding Description}" TextWrapping="Wrap" Margin="0,5"/>
 
-                        <Button Grid.Row="8" Grid.Column="1" Content="В корзину" Width="120" HorizontalAlignment="Left" Margin="0,5,0,0" IsEnabled="{Binding CanBuy}" Click="AddToCartBtn_Click"/>
+                        <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal" Margin="0,5,0,0">
+                            <Button Content="В корзину" Width="100" Margin="0,0,8,0" IsEnabled="{Binding CanBuy}" Click="AddToCartBtn_Click"/>
+                            <Button Content="В избранное" Width="100" Margin="0,0,8,0" Click="AddToFavBtn_Click"/>
+                            <Button Content="Подробнее / Отзывы" Width="140" Click="DetailsBtn_Click"/>
+                        </StackPanel>
                     </Grid>
                 </DataTemplate>
             </ListBox.ItemTemplate>

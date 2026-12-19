@@ -1,0 +1,53 @@
+﻿<Page x:Class="WPF_Application.Pages.CartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WPF_Application.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="CartPage">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Button Content="← Назад" Width="90" HorizontalAlignment="Left" Click="Back_Click"/>
+
+        <ListBox x:Name="CartList" Grid.Row="1" Margin="0,10" HorizontalContentAlignment="Stretch">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="5">
+                        <TextBlock Text="{Binding Name}" Width="220" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Price, StringFormat='{}{0} ₽'}" Width="90" VerticalAlignment="Center"/>
+                        <TextBlock Text="Кол-во:" VerticalAlignment="Center"/>
+                        <TextBox x:Name="QtyTBox" Text="{Binding Quantity}" Width="40" Margin="5,0"/>
+                        <Button Content="Изменить" Click="UpdateQty_Click" Margin="0,0,5,0"/>
+                        <TextBlock Text="{Binding ItemTotal, StringFormat='Сумма: {0} ₽'}" Width="120" VerticalAlignment="Center"/>
+                        <Button Content="Удалить" Click="DeleteItem_Click"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2">
+            <TextBlock x:Name="TotalTBlock" FontSize="16" FontWeight="Bold" Margin="0,5"/>
+
+            <WrapPanel Margin="0,5">
+                <TextBlock Text="Способ получения:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="DeliveryCBox" Width="180" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="5,0,10,0" SelectionChanged="Delivery_Changed"/>
+
+                <TextBlock Text="ПВЗ:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="PickupCBox" Width="250" DisplayMemberPath="Display" SelectedValuePath="Id" Margin="5,0,10,0"/>
+
+                <TextBlock Text="Адрес:" VerticalAlignment="Center"/>
+                <TextBox x:Name="AddressTBox" Width="220" Margin="5,0,10,0"/>
+            </WrapPanel>
+
+            <Button Content="Оформить заказ из корзины" Width="220" HorizontalAlignment="Left" Margin="0,10,0,0" Click="Checkout_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>
